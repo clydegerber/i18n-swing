@@ -1,6 +1,6 @@
 # i18n-swing
 
-Swing bindings for the [i18n-core](https://github.com/clydegerber/i18n) internationalization framework.
+Swing bindings for the [i18n-core](https://github.com/clydegerber/i18n-core) internationalization framework.
 
 This library provides locale-aware Swing components that automatically update
 their text, icons, fonts, mnemonics, tooltips, and accessibility attributes
@@ -9,7 +9,7 @@ when the application locale changes.
 ## Requirements
 
 - Java 17 or later
-- [i18n-core](https://github.com/clydegerber/i18n) 1.4.7 or later (pulled in transitively)
+- [i18n-core](https://github.com/clydegerber/i18n-core) 1.4.7 or later (pulled in transitively)
 
 ## Installation
 

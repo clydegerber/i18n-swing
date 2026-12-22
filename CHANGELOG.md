@@ -4,6 +4,15 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Fixed
+
+- `ResourcefulJInternalFrame.dispose()` now also calls `JInternalFrame.dispose()`.
+  It previously only stopped locale updates, so closing a frame with the default
+  `DISPOSE_ON_CLOSE` operation left it in its desktop pane and never fired
+  `INTERNAL_FRAME_CLOSED`, and calling `dispose()` directly left the frame open.
+
 ## [1.2.9] - 2026-12-19
 
 ### Changed

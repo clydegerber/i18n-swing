@@ -143,12 +143,15 @@ public class ResourcefulJInternalFrame extends JInternalFrame implements Resourc
     }
 
     /**
-     * Unregister this component as a locale-event listener on its resource's source.
-     * Call this when the component is being permanently discarded so that it does not
-     * accumulate in the source's listener list.
+     * Unregister this frame as a locale-event listener on its resource's source, then dispose of it
+     * as {@link JInternalFrame#dispose()} does: hide it, close it, fire
+     * {@code INTERNAL_FRAME_CLOSED} and remove it from its container. The default close operation,
+     * {@code DISPOSE_ON_CLOSE}, calls this method.
      */
+    @Override
     public void dispose()
     {
         delegate.dispose();
+        super.dispose();
     }
 }

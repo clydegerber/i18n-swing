@@ -140,6 +140,7 @@ public class ResourcefulJEditorPane extends JEditorPane implements Resourceful, 
      * Unregister this component as a locale-event listener on its resource's source.
      * Call this when the component is being permanently discarded so that it does not
      * accumulate in the source's listener list.
+     * See the {@linkplain dev.javai18n.swing package documentation} for when this is needed.
      */
     public void dispose()
     {

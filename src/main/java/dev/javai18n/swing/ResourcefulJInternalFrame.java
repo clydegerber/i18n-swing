@@ -147,6 +147,7 @@ public class ResourcefulJInternalFrame extends JInternalFrame implements Resourc
      * as {@link JInternalFrame#dispose()} does: hide it, close it, fire
      * {@code INTERNAL_FRAME_CLOSED} and remove it from its container. The default close operation,
      * {@code DISPOSE_ON_CLOSE}, calls this method.
+     * See the {@linkplain dev.javai18n.swing package documentation} for when this is needed.
      */
     @Override
     public void dispose()

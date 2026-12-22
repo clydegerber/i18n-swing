@@ -47,7 +47,11 @@ public class TestSwingApp
         {
             Image image = ImageIO.read(TestSwingApp.class.getResourceAsStream("/dev/javai18n/swing/test/folder.png"));
             frame.setIconImage(image);
-            Taskbar.getTaskbar().setIconImage(image);
+            // Not every platform has a taskbar icon; getTaskbar() throws where it is unsupported.
+            if (Taskbar.isTaskbarSupported() && Taskbar.getTaskbar().isSupported(Taskbar.Feature.ICON_IMAGE))
+            {
+                Taskbar.getTaskbar().setIconImage(image);
+            }
         }
         catch (IOException ex)
         {

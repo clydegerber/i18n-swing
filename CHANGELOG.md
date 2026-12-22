@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Fixed
+
+- Demo app: the taskbar icon is set only where the platform supports one, so the
+  demo no longer exits with `UnsupportedOperationException` on platforms without a
+  taskbar.
+
 ## [1.2.10] - 2026-12-22
 
 ### Changed

@@ -6,6 +6,8 @@ This library provides locale-aware Swing components that automatically update
 their text, icons, fonts, mnemonics, tooltips, and accessibility attributes
 when the application locale changes.
 
+Documentation, guides and the API reference are at [javai18n.dev](https://javai18n.dev/libraries/swing/).
+
 ## Requirements
 
 - Java 17 or later

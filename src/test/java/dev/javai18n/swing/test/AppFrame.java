@@ -64,6 +64,7 @@ import javax.swing.SwingUtilities;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.ExecutionException;
 import javax.swing.SwingWorker;
+import javax.swing.LookAndFeel;
 import javax.swing.UIManager;
 import static javax.swing.UIManager.getInstalledLookAndFeels;
 import javax.swing.UnsupportedLookAndFeelException;
@@ -403,9 +404,41 @@ public class AppFrame extends LocalizableJFrame implements ActionListener
         UIManager.LookAndFeelInfo[] lafInfos = getInstalledLookAndFeels();
         for (var lafInfo : lafInfos)
         {
+            if (!isSupported(lafInfo))
+            {
+                continue;
+            }
             LookAndFeelJMenuItem lafMenuItem = LookAndFeelJMenuItem.create(lafInfo, lookAndFeelMenuItemResource);
             lookAndFeelMenu.add(lafMenuItem);
             lafMenuItem.addActionListener(this);
+        }
+    }
+
+    /**
+     * Whether a look and feel works on this platform. Some are installed everywhere but
+     * work on only one platform, such as GTK+, which needs a GTK desktop.
+     */
+    private static boolean isSupported(UIManager.LookAndFeelInfo lafInfo)
+    {
+        try
+        {
+            // Creates built-in looks and feels from inside java.desktop, whose packages
+            // such as com.sun.java.swing.plaf.motif are not open to reflection.
+            return UIManager.createLookAndFeel(lafInfo.getName()).isSupportedLookAndFeel();
+        }
+        catch (UnsupportedLookAndFeelException notBuiltInOrUnsupported)
+        {
+            // Not built in, or built in but unsupported here. A third-party look and feel
+            // can be asked directly; a built-in one fails here and stays unsupported.
+            try
+            {
+                Object laf = Class.forName(lafInfo.getClassName()).getDeclaredConstructor().newInstance();
+                return laf instanceof LookAndFeel && ((LookAndFeel) laf).isSupportedLookAndFeel();
+            }
+            catch (ReflectiveOperationException | LinkageError ex)
+            {
+                return false;
+            }
         }
     }
 
@@ -425,6 +458,7 @@ public class AppFrame extends LocalizableJFrame implements ActionListener
             catch (ClassNotFoundException | IllegalAccessException | InstantiationException | UnsupportedLookAndFeelException ex)
             {
                 System.getLogger(AppFrame.class.getName()).log(System.Logger.Level.ERROR, "Failed to set Look and Feel", ex);
+                return;
             }
             SwingUtilities.updateComponentTreeUI(this);
             // JTree measures its rows before its cell renderer gets the new look and feel,

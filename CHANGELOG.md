@@ -17,6 +17,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Demo app: after a look-and-feel change, the directory tree no longer cuts off its
   folder names. JTree measured its rows before its cell renderer had the new look
   and feel, so the rows kept their old widths.
+- Demo app: the Look and Feel menu lists only the looks and feels that work on the
+  current platform, so it no longer offers GTK+ where GTK is missing. If a switch
+  fails anyway, the window is left as it was instead of being repacked.
 
 ## [1.2.10] - 2026-12-22
 

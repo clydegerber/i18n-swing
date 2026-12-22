@@ -234,6 +234,7 @@ updates itself on the Event Dispatch Thread.
 ## Sample Application
 
 A complete file explorer example is provided in the test sources to demonstrate the library end to end.
+You can [try it in your browser](https://javai18n.dev/demo/) without installing anything.
 
 **Main class:** `dev.javai18n.swing.test.TestSwingApp`
 **Frame class:** `dev.javai18n.swing.test.AppFrame`
@@ -245,6 +246,8 @@ mvn test-compile exec:java -Dexec.classpathScope=test \
     -Dexec.mainClass=dev.javai18n.swing.test.TestSwingApp
 ```
 
+To package it as a macOS app, run `mvn -Pjpackage package`. The app, File Explorer Swing, is written to `target/dist/`.
+
 The application starts with the system Look and Feel and opens at the user's home directory.
 
 ### What it demonstrates
@@ -253,8 +256,8 @@ The application starts with the system Look and Feel and opens at the user's hom
   logger by default, or all JVM locales when "All JVM Locales" is selected. Choosing a locale
   updates every label, tooltip, column header, button text, and dialog message simultaneously on
   the EDT.
-- **Look and Feel switching** — Preferences > Look and Feel menu lists all installed Look and Feels;
-  selecting one applies it immediately without restarting.
+- **Look and Feel switching** — Preferences > Look and Feel menu lists the installed Look and Feels
+  that work on the current platform; selecting one applies it immediately without restarting.
 - **File system navigation** — a directory tree (`ResourcefulJTree`) on the left and a file table
   (`ResourcefulJTable`) on the right, connected by Back, Forward, Up, and Home toolbar buttons
   (`ResourcefulJButton`) and a path text field (`ResourcefulJTextField`).

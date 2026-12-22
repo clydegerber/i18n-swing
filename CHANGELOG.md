@@ -20,6 +20,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Demo app: the Look and Feel menu lists only the looks and feels that work on the
   current platform, so it no longer offers GTK+ where GTK is missing. If a switch
   fails anyway, the window is left as it was instead of being repacked.
+- Demo app: with All JVM Locales chosen, the Locale menu now scrolls. Swing menus do not
+  scroll, so only the first screenful of locales could be reached. When the locales do
+  not fit, the menu shows one screenful between arrows that scroll it while the mouse
+  rests on them, and the mouse wheel scrolls it too.
 
 ## [1.2.10] - 2026-12-22
 

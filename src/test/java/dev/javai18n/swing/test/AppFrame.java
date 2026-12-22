@@ -116,6 +116,7 @@ import dev.javai18n.swing.ResourcefulJToolBar;
 import dev.javai18n.swing.ResourcefulJTree;
 import dev.javai18n.swing.SwingLogger;
 import java.awt.Container;
+import javax.swing.JComponent;
 import javax.swing.JPopupMenu;
 
 /**
@@ -165,6 +166,9 @@ public class AppFrame extends LocalizableJFrame implements ActionListener
     private final List<LocaleJMenuItem> localeMenuItems = new ArrayList<>();
     /** Whether the cache was built for all-locales mode (true) or logger-locales mode (false). */
     private boolean localeMenuBuiltForAllLocales = false;
+
+    /** Scrolls the locale menu when it holds more locales than fit on the screen. */
+    private MenuScroller localeMenuScroller;
 
     // --- View state ---
     private boolean useAllLocales = false;
@@ -365,7 +369,8 @@ public class AppFrame extends LocalizableJFrame implements ActionListener
 
         Locale current = getBundleLocale();
         ButtonGroup localeGroup = new ButtonGroup();
-        localeMenu.removeAll();
+        List<JComponent> fixedItems = new ArrayList<>();
+        List<JComponent> scrollingItems = new ArrayList<>();
 
         // When the list is long, pin the currently selected locale at the top so it
         // is immediately visible when the menu opens, then list all locales (excluding
@@ -386,16 +391,18 @@ public class AppFrame extends LocalizableJFrame implements ActionListener
         {
             localeGroup.add(pinnedItem);
             pinnedItem.setSelected(true);
-            localeMenu.add(pinnedItem);
-            localeMenu.addSeparator();
+            fixedItems.add(pinnedItem);
+            fixedItems.add(new JPopupMenu.Separator());
         }
         for (LocaleJMenuItem item : localeMenuItems)
         {
             if (item == pinnedItem) continue;
             localeGroup.add(item);
             item.setSelected(item.getItemLocale().equals(current));
-            localeMenu.add(item);
+            scrollingItems.add(item);
         }
+        // All JVM locales are far more than fit on the screen, and Swing menus do not scroll.
+        localeMenuScroller.setItems(fixedItems, scrollingItems);
     }
 
     public void populateLookAndFeelMenu()
@@ -800,6 +807,7 @@ public class AppFrame extends LocalizableJFrame implements ActionListener
         // --- Preferences menu ---
         preferencesMenu = ResourcefulJMenu.create(new Resource(this, "PreferencesMenuProps"));
         localeMenu = ResourcefulJMenu.create(new Resource(this, "LocaleMenuProps"));
+        localeMenuScroller = new MenuScroller(localeMenu);
         preferencesMenu.add(localeMenu);
         populateLocaleMenu();
         lookAndFeelMenu = ResourcefulJMenu.create(new Resource(this, "LookAndFeelMenuProps"));

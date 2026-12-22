@@ -57,6 +57,10 @@
     </dependencies>
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <!-- Version stamped into the packaged demo app.  Kept separate from
+             ${project.version} because jpackage rejects any version that is not
+             major[.minor[.patch]], which a qualifier such as -SNAPSHOT would violate. -->
+        <app.version>1.2.10</app.version>
         <maven.compiler.release>17</maven.compiler.release>
     </properties>
     <build>
@@ -117,6 +121,79 @@
         </plugins>
     </build>
     <profiles>
+        <!-- Packages the demo as a macOS app: mvn -Pjpackage package.  The app is
+             written to target/dist/. -->
+        <profile>
+            <id>jpackage</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-surefire-plugin</artifactId>
+                        <version>3.7.0</version>
+                        <configuration>
+                            <skip>true</skip>
+                        </configuration>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-antrun-plugin</artifactId>
+                        <version>3.2.0</version>
+                        <executions>
+                            <execution>
+                                <id>run-jpackage</id>
+                                <phase>package</phase>
+                                <goals>
+                                    <goal>run</goal>
+                                </goals>
+                                <configuration>
+                                    <target>
+                                        <loadfile property="dep.classpath" srcFile="${project.build.directory}/modulepath.txt"/>
+                                        <property name="full.modulepath" value="${project.build.testOutputDirectory}:${project.build.outputDirectory}:${dep.classpath}"/>
+                                        <!-- The mounted volume acquires com.apple.FinderInfo xattrs on every
+                                             new directory, which codesign rejects.  Build in /private/tmp
+                                             (system volume, not Spotlight-indexed) where codesign succeeds,
+                                             then copy the signed app back to target/dist/. -->
+                                        <property name="jpackage.tmp" value="/private/tmp/i18n-swing-jpackage"/>
+                                        <delete dir="${jpackage.tmp}" quiet="true"/>
+                                        <mkdir dir="${jpackage.tmp}"/>
+                                        <exec executable="${java.home}/bin/jpackage" failonerror="true">
+                                            <arg value="--name"/>
+                                            <arg value="File Explorer Swing"/>
+                                            <arg value="--app-version"/>
+                                            <arg value="${app.version}"/>
+                                            <arg value="--vendor"/>
+                                            <arg value="Clyde Gerber"/>
+                                            <arg value="--type"/>
+                                            <arg value="app-image"/>
+                                            <arg value="--module-path"/>
+                                            <arg value="${full.modulepath}"/>
+                                            <arg value="--module"/>
+                                            <arg value="dev.javai18n.swing.test/dev.javai18n.swing.test.TestSwingApp"/>
+                                            <arg value="--add-modules"/>
+                                            <arg value="jdk.localedata"/>
+                                            <arg value="--java-options"/>
+                                            <arg value="-Dsun.misc.unsafe.memory.access=allow"/>
+                                            <arg value="--icon"/>
+                                            <arg value="${project.build.testOutputDirectory}/dev/javai18n/swing/test/app-icon.icns"/>
+                                            <arg value="--dest"/>
+                                            <arg value="${jpackage.tmp}"/>
+                                        </exec>
+                                        <delete dir="${project.build.directory}/dist" quiet="true"/>
+                                        <mkdir dir="${project.build.directory}/dist"/>
+                                        <exec executable="ditto" failonerror="true">
+                                            <arg value="${jpackage.tmp}/File Explorer Swing.app"/>
+                                            <arg value="${project.build.directory}/dist/File Explorer Swing.app"/>
+                                        </exec>
+                                        <delete dir="${jpackage.tmp}" quiet="true"/>
+                                    </target>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
         <profile>
             <id>test-modulepath</id>
             <build>

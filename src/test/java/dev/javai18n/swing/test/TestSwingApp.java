@@ -30,7 +30,7 @@ public class TestSwingApp
 {
     public void display()
     {
-        System.setProperty("apple.awt.application.name", "File Explorer");
+        System.setProperty("apple.awt.application.name", "File Explorer Swing");
         System.setProperty("apple.laf.useScreenMenuBar", "true");
 
         try
@@ -50,7 +50,8 @@ public class TestSwingApp
             // Not every platform has a taskbar icon; getTaskbar() throws where it is unsupported.
             if (Taskbar.isTaskbarSupported() && Taskbar.getTaskbar().isSupported(Taskbar.Feature.ICON_IMAGE))
             {
-                Taskbar.getTaskbar().setIconImage(image);
+                // The small window icon would look blurred at Dock size, so the Dock gets the app icon.
+                Taskbar.getTaskbar().setIconImage(ImageIO.read(TestSwingApp.class.getResourceAsStream("/dev/javai18n/swing/test/app-icon.png")));
             }
         }
         catch (IOException ex)

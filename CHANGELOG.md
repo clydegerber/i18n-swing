@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- A `jpackage` build profile that packages the demo as a macOS app, File Explorer
+  Swing, in `target/dist/` (`mvn -Pjpackage package`). Build tooling and demo
+  sources only, with no effect on consumers.
+
 ### Fixed
 
 - Demo app: the taskbar icon is set only where the platform supports one, so the

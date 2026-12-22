@@ -4,7 +4,17 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [1.2.10] - 2026-12-22
+
+### Changed
+
+- Upgraded `dev.javai18n:i18n-core` from 1.4.7 to 1.5.0. It is a `compile`
+  dependency, so consumers get it too. It adds a configurable bundle-name suffix
+  and stops fetching the `java.util.Properties` DTD over the network when it loads
+  XML bundles.
+- The README links to the renamed `clydegerber/i18n-core` repository.
+- The package has an overview page that explains when to call `dispose()`, and
+  each `dispose()` method links to it.
 
 ### Fixed
 

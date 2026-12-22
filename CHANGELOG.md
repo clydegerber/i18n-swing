@@ -11,6 +11,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Demo app: the taskbar icon is set only where the platform supports one, so the
   demo no longer exits with `UnsupportedOperationException` on platforms without a
   taskbar.
+- Demo app: the status bar no longer keeps showing "Computing directory sizes" after
+  the sizes are computed. When directories were quick to measure, the last progress
+  update could arrive after the worker had finished and cleared it.
 
 ## [1.2.10] - 2026-12-22
 

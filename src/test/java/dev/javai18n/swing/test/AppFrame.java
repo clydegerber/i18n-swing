@@ -1639,11 +1639,21 @@ public class AppFrame extends LocalizableJFrame implements ActionListener
             @Override
             protected Void doInBackground()
             {
+                final SwingWorker<Void, long[]> self = this;
                 for (int i = 0; i < dirs.size(); i++)
                 {
                     if (isCancelled()) return null;
                     final int currentIdx = i + 1;
-                    SwingUtilities.invokeLater(() -> sizeStatusLabel.setText(formatBundleString("ComputingSizesFormat", currentIdx, total)));
+                    // SwingWorker can run done() before this update when directories are quick
+                    // to measure, so skip it once the worker has finished, been cancelled or
+                    // been replaced; otherwise stale progress text stays in the status bar.
+                    SwingUtilities.invokeLater(() ->
+                    {
+                        if (self == dirSizeWorker && !self.isDone())
+                        {
+                            sizeStatusLabel.setText(formatBundleString("ComputingSizesFormat", currentIdx, total));
+                        }
+                    });
                     long size = computeDirSize(dirs.get(i), this::isCancelled);
                     if (!isCancelled()) publish(new long[]{i, size});
                 }

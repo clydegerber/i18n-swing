@@ -427,6 +427,13 @@ public class AppFrame extends LocalizableJFrame implements ActionListener
                 System.getLogger(AppFrame.class.getName()).log(System.Logger.Level.ERROR, "Failed to set Look and Feel", ex);
             }
             SwingUtilities.updateComponentTreeUI(this);
+            // JTree measures its rows before its cell renderer gets the new look and feel,
+            // so the rows keep the old widths and the labels are cut off. A second
+            // updateUI() measures them again with the updated renderer.
+            if (null != directoryTree)
+            {
+                directoryTree.updateUI();
+            }
             pack();
         }
         else if (LocaleJMenuItem.class.isAssignableFrom(source.getClass()))

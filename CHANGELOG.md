@@ -14,6 +14,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Demo app: the status bar no longer keeps showing "Computing directory sizes" after
   the sizes are computed. When directories were quick to measure, the last progress
   update could arrive after the worker had finished and cleared it.
+- Demo app: after a look-and-feel change, the directory tree no longer cuts off its
+  folder names. JTree measured its rows before its cell renderer had the new look
+  and feel, so the rows kept their old widths.
 
 ## [1.2.10] - 2026-12-22
 

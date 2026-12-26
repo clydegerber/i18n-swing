@@ -11,7 +11,7 @@ Documentation, guides and the API reference are at [javai18n.dev](https://javai1
 ## Requirements
 
 - Java 17 or later
-- [i18n-core](https://github.com/clydegerber/i18n-core) 1.5.0 or later (pulled in transitively)
+- [i18n-core](https://github.com/clydegerber/i18n-core) 1.5.1 or later (pulled in transitively)
 
 ## Installation
 
@@ -21,7 +21,7 @@ Documentation, guides and the API reference are at [javai18n.dev](https://javai1
 <dependency>
     <groupId>dev.javai18n</groupId>
     <artifactId>i18n-swing</artifactId>
-    <version>1.2.10</version>
+    <version>1.2.11</version>
 </dependency>
 ```
 

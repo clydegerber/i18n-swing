@@ -31,8 +31,16 @@ Documentation, guides and the API reference are at [javai18n.dev](https://javai1
 module my.module
 {
     requires dev.javai18n.swing;
+    opens my.module.pkg to dev.javai18n.core;
+    provides dev.javai18n.core.AssociativeResourceBundleProvider with my.module.internal.Bundles;
 }
 ```
+
+On the module path, a module that contains subclasses of this library's classes
+declares a subclass of `AssociativeResourceBundleProvider` as a service, and
+opens the packages that contain bundle files to `dev.javai18n.core`, as
+described in the i18n-core documentation. On the class path, nothing needs to be
+declared.
 
 ## Components
 
@@ -178,11 +186,6 @@ to add new bundle entries.
 ```java
 public class MyFrame extends LocalizableJFrame
 {
-    static
-    {
-        MyModuleRegistrar.ensureRegistered();
-    }
-
     @Override
     public Locale[] getAvailableLocales()
     {

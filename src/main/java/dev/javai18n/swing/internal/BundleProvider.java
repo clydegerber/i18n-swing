@@ -14,13 +14,18 @@
  * limitations under the License.
  */
 
-package dev.javai18n.swing.spi;
+package dev.javai18n.swing.internal;
 
-import java.util.spi.ResourceBundleProvider;
+import dev.javai18n.core.AssociativeResourceBundleProvider;
 
 /**
- * The service provider interface for the LocalizableJDialog class.
+ * The provider that this library's module declares as a service, through which i18n-core loads its bundles on the
+ * module path. This package is not exported.
  */
-public interface LocalizableJDialogProvider extends ResourceBundleProvider
+public class BundleProvider extends AssociativeResourceBundleProvider
 {
+    /** Creates a new BundleProvider. Invoked by the service loader. */
+    public BundleProvider()
+    {
+    }
 }

@@ -17,13 +17,12 @@
 package dev.javai18n.swing;
 
 import dev.javai18n.core.AttributeCollectionResourceBundle;
-import dev.javai18n.core.GetResourceBundleRegistrar;
 
 /**
  * Consolidates module-level registrations for the i18n-swing module.
- * Ensures that the {@link dev.javai18n.core.GetResourceBundleCallback} and
- * {@link dev.javai18n.core.AttributeCollection} package are registered
- * exactly once, regardless of which class triggers the initialization first.
+ * Ensures that this module's {@link dev.javai18n.core.AttributeCollection} package is registered
+ * exactly once, regardless of which class triggers the initialization first. On the module path, this module's
+ * bundles are loaded through the provider it declares as a service.
  */
 public final class SwingModuleRegistrar
 {
@@ -45,8 +44,6 @@ public final class SwingModuleRegistrar
             {
                 if (!registered)
                 {
-                    GetResourceBundleRegistrar.registerGetResourceBundleCallback(
-                        ModuleResourceBundleCallback.GET_BUNDLE_CALLBACK);
                     AttributeCollectionResourceBundle.registerAttributeCollectionPackage(
                         ComponentPropertyBundle.class.getPackageName());
                     registered = true;

@@ -18,12 +18,10 @@ package dev.javai18n.swing.test;
 
 import dev.javai18n.swing.*;
 import dev.javai18n.core.AttributeCollectionResourceBundle;
-import dev.javai18n.core.GetResourceBundleRegistrar;
 
 /**
  * Consolidates module-level registrations for the i18n-swing test module.
- * Ensures that the {@link dev.javai18n.core.GetResourceBundleCallback} and
- * {@link dev.javai18n.core.AttributeCollection} package are registered
+ * Ensures that this module's {@link dev.javai18n.core.AttributeCollection} package is registered
  * exactly once, regardless of which class triggers the initialization first.
  */
 public final class SwingTestModuleRegistrar
@@ -41,8 +39,6 @@ public final class SwingTestModuleRegistrar
     {
         if (!registered)
         {
-            GetResourceBundleRegistrar.registerGetResourceBundleCallback(
-                ModuleResourceBundleCallback.GET_BUNDLE_CALLBACK);
             AttributeCollectionResourceBundle.registerAttributeCollectionPackage(
                 ComponentPropertyBundle.class.getPackageName());
             registered = true;

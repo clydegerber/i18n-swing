@@ -22,7 +22,7 @@
   "AboutLocaleLabel":
   {
     "type": "dev.javai18n.swing.JLabelPropertyBundle",
-    "Text": "Lieu :",
+    "Text": "Paramètres régionaux :",
     "ToolTipText": "Paramètre régional actuel"
   },
   "CloseButtonProps":

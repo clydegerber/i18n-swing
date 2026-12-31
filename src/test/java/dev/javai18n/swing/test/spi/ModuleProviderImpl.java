@@ -19,10 +19,9 @@ package dev.javai18n.swing.test.spi;
 import dev.javai18n.core.AssociativeResourceBundleProvider;
 
 /**
- * The provider that this module declares as a service, through which i18n-core loads the module's bundles. It also
- * implements AppFrameProvider, which TestAppFrame's direct ResourceBundle.getBundle calls need on the module path.
+ * An AssociativeResourceBundleProvider that implements the ResourceBundleProvider interfaces defined in this module.
  */
 public class ModuleProviderImpl extends AssociativeResourceBundleProvider
-        implements AppFrameProvider
+        implements AppDialogProvider, AppFrameProvider, AppWindowProvider, TestComponentSourceProvider
 {
 }

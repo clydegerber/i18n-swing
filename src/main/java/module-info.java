@@ -25,6 +25,12 @@ module dev.javai18n.swing
     requires java.desktop;
     requires transitive dev.javai18n.core;
     exports dev.javai18n.swing;
+    exports dev.javai18n.swing.spi;
     opens dev.javai18n.swing;
-    provides dev.javai18n.core.AssociativeResourceBundleProvider with dev.javai18n.swing.internal.BundleProvider;
+    uses dev.javai18n.swing.spi.LocalizableJDialogProvider;
+    uses dev.javai18n.swing.spi.LocalizableJFrameProvider;
+    uses dev.javai18n.swing.spi.SwingLoggerProvider;
+    provides dev.javai18n.swing.spi.LocalizableJDialogProvider with dev.javai18n.swing.spi.ModuleProviderImpl;
+    provides dev.javai18n.swing.spi.LocalizableJFrameProvider with dev.javai18n.swing.spi.ModuleProviderImpl;
+    provides dev.javai18n.swing.spi.SwingLoggerProvider with dev.javai18n.swing.spi.ModuleProviderImpl;
 }

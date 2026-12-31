@@ -21,9 +21,14 @@ module dev.javai18n.swing.test
     requires dev.javai18n.swing;
     exports dev.javai18n.swing.test;
     opens dev.javai18n.swing.test;
-    // i18n-core loads this module's bundles through this provider.
-    provides dev.javai18n.core.AssociativeResourceBundleProvider with dev.javai18n.swing.test.spi.ModuleProviderImpl;
-    // For TestAppFrame's direct ResourceBundle.getBundle calls.
+    // Exported so that the JDK uses this module's providers when i18n-core calls getBundle on its behalf.
+    exports dev.javai18n.swing.test.spi to dev.javai18n.core;
+    uses dev.javai18n.swing.test.spi.AppDialogProvider;
     uses dev.javai18n.swing.test.spi.AppFrameProvider;
+    uses dev.javai18n.swing.test.spi.AppWindowProvider;
+    provides dev.javai18n.swing.test.spi.AppDialogProvider with dev.javai18n.swing.test.spi.ModuleProviderImpl;
     provides dev.javai18n.swing.test.spi.AppFrameProvider with dev.javai18n.swing.test.spi.ModuleProviderImpl;
+    provides dev.javai18n.swing.test.spi.AppWindowProvider with dev.javai18n.swing.test.spi.ModuleProviderImpl;
+    uses dev.javai18n.swing.test.spi.TestComponentSourceProvider;
+    provides dev.javai18n.swing.test.spi.TestComponentSourceProvider with dev.javai18n.swing.test.spi.ModuleProviderImpl;
 }

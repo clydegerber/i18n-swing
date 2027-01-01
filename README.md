@@ -21,7 +21,7 @@ Documentation, guides and the API reference are at [javai18n.dev](https://javai1
 <dependency>
     <groupId>dev.javai18n</groupId>
     <artifactId>i18n-swing</artifactId>
-    <version>1.2.11</version>
+    <version>2.0.0</version>
 </dependency>
 ```
 

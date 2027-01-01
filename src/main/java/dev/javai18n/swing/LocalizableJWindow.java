@@ -28,7 +28,6 @@ import javax.accessibility.AccessibleContext;
 import javax.swing.JWindow;
 import dev.javai18n.core.Localizable;
 import dev.javai18n.core.LocalizationDelegate;
-import dev.javai18n.core.NoCallbackRegisteredForModuleException;
 import static dev.javai18n.swing.SwingLogger.SWING_LOGGER;
 
 /**
@@ -263,11 +262,9 @@ public class LocalizableJWindow extends JWindow implements Localizable
      * this object.
      * @return The ResourceBundle for the Locale that is currently set (by setBundleLocale) for
      *         this object.
-     * @throws NoCallbackRegisteredForModuleException if no bundle callback has been registered
-     *         for this module.
      */
     @Override
-    public ResourceBundle getResourceBundle() throws NoCallbackRegisteredForModuleException
+    public ResourceBundle getResourceBundle()
     {
         return loc.getResourceBundle();
     }

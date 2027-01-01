@@ -167,30 +167,30 @@
   "PreferencesMenuProps":
   {
     "type": "dev.javai18n.swing.AbstractButtonPropertyBundle",
-    "Name": "Préférences Lieu nom",
-    "ToolTipText": "Préférences Lieu info-bulle",
+    "Name": "Préférences Paramètres régionaux nom",
+    "ToolTipText": "Préférences Paramètres régionaux info-bulle",
     "Text": "Préférences",
     "Mnemonic": 80,
-    "AccessibleName": "Préférences Lieu Accessible nom",
-    "AccessibleDescription": "Préférences Lieu Accessible description"
+    "AccessibleName": "Préférences Paramètres régionaux Accessible nom",
+    "AccessibleDescription": "Préférences Paramètres régionaux Accessible description"
   },
   "LocaleMenuProps":
   {
     "type": "dev.javai18n.swing.AbstractButtonPropertyBundle",
-    "Name": "Lieu Menu nom",
-    "ToolTipText": "Lieu Menu info-bulle",
-    "Text": "Lieu",
+    "Name": "Paramètres régionaux Menu nom",
+    "ToolTipText": "Paramètres régionaux Menu info-bulle",
+    "Text": "Paramètres régionaux",
     "Mnemonic": 76,
-    "AccessibleName": "Lieu Menu Accessible nom",
-    "AccessibleDescription": "Lieu Menu Accessible description"
+    "AccessibleName": "Paramètres régionaux Menu Accessible nom",
+    "AccessibleDescription": "Paramètres régionaux Menu Accessible description"
   },
   "LocaleMenuItemProps":
   {
     "type": "dev.javai18n.swing.AbstractButtonPropertyBundle",
-    "Name": "Lieu élément de menu nom",
-    "ToolTipText": "Lieu Menu info-bulle",
-    "AccessibleName": "Lieu élément de menu Accessible nom",
-    "AccessibleDescription": "Lieu élément de menu Accessible description"
+    "Name": "Paramètres régionaux élément de menu nom",
+    "ToolTipText": "Paramètres régionaux Menu info-bulle",
+    "AccessibleName": "Paramètres régionaux élément de menu Accessible nom",
+    "AccessibleDescription": "Paramètres régionaux élément de menu Accessible description"
   },
   "LookAndFeelMenuProps":
   {

@@ -11,7 +11,7 @@ Documentation, guides and the API reference are at [javai18n.dev](https://javai1
 ## Requirements
 
 - Java 17 or later
-- [i18n-core](https://github.com/clydegerber/i18n-core) 1.5.1 or later (pulled in transitively)
+- [i18n-core](https://github.com/clydegerber/i18n-core) 2.0.0 or later (pulled in transitively)
 
 ## Installation
 
@@ -31,8 +31,21 @@ Documentation, guides and the API reference are at [javai18n.dev](https://javai1
 module my.module
 {
     requires dev.javai18n.swing;
+    exports my.module.pkg.spi to dev.javai18n.core;
+    opens my.module.pkg to dev.javai18n.core;
+    uses my.module.pkg.spi.MyFrameProvider;
+    provides my.module.pkg.spi.MyFrameProvider with my.module.internal.Bundles;
 }
 ```
+
+On the module path, a module that contains subclasses of this library's classes
+provides the bundles of each subclass through the provider interface that the
+JDK derives from its name, here `my.module.pkg.spi.MyFrameProvider` for
+`my.module.pkg.MyFrame`, implemented with a subclass of
+`AssociativeResourceBundleProvider`. It declares each interface with `uses` and
+`provides`, exports their package to `dev.javai18n.core`, and opens the
+packages that contain bundle files to `dev.javai18n.core`, as described in the
+i18n-core documentation. On the class path, nothing needs to be declared.
 
 ## Components
 
@@ -178,11 +191,6 @@ to add new bundle entries.
 ```java
 public class MyFrame extends LocalizableJFrame
 {
-    static
-    {
-        MyModuleRegistrar.ensureRegistered();
-    }
-
     @Override
     public Locale[] getAvailableLocales()
     {

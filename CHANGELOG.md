@@ -4,6 +4,28 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Changed
+
+- **Breaking:** upgraded `dev.javai18n:i18n-core` from 1.5.1 to 2.0.0. It is a
+  `compile` dependency, so consumers get it too. On the module path, i18n-core
+  now loads bundles on behalf of the module that contains them, so a module no
+  longer registers a callback. A module that contains subclasses of this
+  library's classes keeps a provider interface for each subclass, declared with
+  `uses` and `provides`, and now also exports the package of those interfaces
+  to `dev.javai18n.core`. This library's own bundles load the same way.
+
+### Removed
+
+- `ModuleResourceBundleCallback`, this library's callback, which i18n-core
+  2.0.0 no longer uses.
+
+### Fixed
+
+- Demo app: the French locale menu and the About dialog say "Paramètres
+  régionaux" instead of "Lieu", which means a place.
+
 ## [1.2.11] - 2026-12-26
 
 ### Added

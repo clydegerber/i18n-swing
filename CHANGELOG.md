@@ -21,6 +21,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `ModuleResourceBundleCallback`, this library's callback, which i18n-core
   2.0.0 no longer uses.
 
+### Fixed
+
+- Demo app: the French locale menu and the About dialog say "Paramètres
+  régionaux" instead of "Lieu", which means a place.
+
 ## [1.2.11] - 2026-12-26
 
 ### Added
